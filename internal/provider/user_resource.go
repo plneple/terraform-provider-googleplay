@@ -108,6 +108,11 @@ func (r *UserResource) ValidateConfig(ctx context.Context, req resource.Validate
 		return
 	}
 
+	// The value is unknown during validation when it comes from a variable or for_each
+	if data.GlobalPermissions.IsUnknown() {
+		return
+	}
+
 	if len(data.GlobalPermissions.Elements()) == 0 {
 		resp.Diagnostics.AddAttributeError(
 			path.Root("global_permissions"),

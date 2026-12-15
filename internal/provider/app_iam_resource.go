@@ -131,6 +131,11 @@ func (r *AppIAMResource) ValidateConfig(ctx context.Context, req resource.Valida
 		return
 	}
 
+	// The value is unknown during validation when it comes from a variable or for_each
+	if data.Permissions.IsUnknown() {
+		return
+	}
+
 	// Each grant must contain a valid permission
 	if len(data.Permissions.Elements()) == 0 {
 		resp.Diagnostics.AddAttributeError(
